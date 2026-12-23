@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>32-day countdown</title>
+<meta name="claude:search" content="A day-by-day countdown planner from 23 December 2026 to 23 January 2027. Tap a day to write its plan and mark it done. It looks like a calendar of 32 squares.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#000;--card:#000;--ink:#fff;--mute:#a6a6a6;--line:#333;--blue:#fff;--done:#fff;--doneink:#000;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 14px}
+h1{font-size:clamp(3rem,15vw,5.5rem);line-height:.95;margin:0}
+p{color:var(--mute);margin:6px 0 14px}
+progress{width:100%;height:10px;accent-color:var(--blue)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px}
+.g span{text-align:center;color:var(--mute);font-size:.8rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.d{aspect-ratio:1;padding:2px;font-weight:700}
+.d small{display:block;font-weight:400;font-size:.65rem;min-height:1em}
+.d.done{background:var(--done);color:var(--doneink)}
+.d.past:not(.done){opacity:.45}
+.d.now{border:3px solid var(--blue)}
+.d.sel{outline:3px solid var(--ink);outline-offset:1px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:18px}
+h2{margin:0 0 8px;font-size:1.2rem}
+textarea{width:100%;min-height:110px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+#mark{margin-top:8px;padding:10px 16px}
+html,body{height:100%;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;padding:10px 12px}
+h1{font-size:clamp(1.8rem,7vh,3.5rem)}
+p{margin:2px 0 6px;font-size:.85rem}
+progress{flex:none;height:6px}
+.g{flex:1;min-height:0;grid-template-rows:auto repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.d{aspect-ratio:auto;min-height:0;overflow:hidden;line-height:1.1}
+section{margin-top:8px;padding:8px 10px}
+h2{font-size:1rem;margin-bottom:5px}
+textarea{display:block;min-height:0;height:11vh;resize:none;padding:6px 8px}
+#mark{margin-top:6px;padding:6px 14px}
+label{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:.85rem}
+label{white-space:nowrap}
+label input{margin-left:auto;width:calc(100% - 82px);min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#fff;flex:none}
+label input[data-k]{width:calc(100% - 108px)}
+.d.test{border:2px dashed #fff}
+#mark:disabled{opacity:.4}
+#clear{margin-top:6px;padding:6px 14px}
+#mark,#clear,#copy,#bk{padding:5px 9px;font-size:.8rem}
+h1{cursor:pointer}
+#copy:disabled{opacity:.4}
+#box{position:fixed;inset:0;background:#000;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;display:flex;flex-direction:column;gap:8px}
+#box[hidden]{display:none}
+#box textarea{flex:1;height:auto}
+#box button{padding:8px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+section h2,section label{grid-column:1/-1}
+#mark,#clear,#copy,#bk{margin-top:6px;min-height:40px;touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+label{min-height:38px}
+input[type=checkbox]{width:24px;height:24px}
+label input[data-k]{width:calc(100% - 116px);height:34px}
+@media(max-width:480px){main{padding:8px}.g{gap:3px}section{padding:6px 8px;margin-top:6px}progress{height:4px}}
+@media(max-height:620px){html,body{overflow:auto}main{height:auto;min-height:100%}.g{flex:none;grid-template-rows:auto repeat(5,40px)}}
+section{position:fixed;z-index:2;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:90%;overflow:auto;border-radius:16px 16px 0 0;border-color:#888;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+section:not(.open),#shade[hidden]{display:none}
+#shade{position:fixed;inset:0;z-index:1;background:#000b}
+#box{z-index:3}
+section label input[data-k]{height:44px}
+section label{min-height:52px}
+#done{grid-column:1/-1;margin-top:8px;min-height:44px;background:#fff;color:#000;font-weight:700}
+details{grid-column:1/-1;margin-top:8px;text-align:center}
+summary{padding:8px;cursor:pointer;color:var(--mute)}
+details{order:1}#done{order:2}
+</style>
+</head>
+<body>
+<main>
+<h1 id="left"></h1>
+<p id="sum"></p>
+<progress id="bar" max="32" value="0" aria-label="Days marked done"></progress>
+<div class="g" id="grid"></div>
+<div id="shade" hidden></div>
+<section id="sheet">
+<h2 id="title"></h2>
+<label><input type="checkbox" data-t="m">Maths<input data-k="m" placeholder="Maths target"></label>
+<label><input type="checkbox" data-t="p">Physics<input data-k="p" placeholder="Physics target"></label>
+<label><input type="checkbox" data-t="c">Chemistry<input data-k="c" placeholder="Chemistry target"></label>
+<button id="mark">Move unticked to next day</button> <details><summary>More</summary><button id="clear">Clear all</button> <button id="bk">Backup</button></details> <button id="copy">Copy to next day</button>
+<button id="done">Close</button>
+</section>
+<div id="box" hidden>
+<p id="msg"></p>
+<textarea id="txt" aria-label="Backup or unfinished list"></textarea>
+<button id="res">Restore from this text</button> <button id="shut">Close</button>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY="countdown32";
+let data={};try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const S=["m","p","c"],isDone=i=>{const x=data[i]||{},f=S.filter(k=>x[k]);return f.length?f.every(k=>x[k+"t"]):!!x.done};
+const isTest=i=>i===15||i===31;
+const days=Array.from({length:32},(_,i)=>new Date(2026,11,23+i));
+const n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+let sel=Math.max(0,days.findIndex(d=>+d===+today));
+const fmt=(d,o)=>d.toLocaleDateString("en-GB",o);
+function draw(){
+const left=days.filter(d=>d>=today).length,done=days.filter((_,i)=>isDone(i)).length;
+$("left").textContent=left+(left===1?" day left":" days left");
+$("sum").textContent=`23 December 2026 to 23 January 2027. ${done} of 32 marked done.`;
+$("bar").value=done;
+const g=$("grid");g.innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<span>${x}</span>`).join("")+"<i></i>".repeat((days[0].getDay()+6)%7);
+days.forEach((d,i)=>{const b=document.createElement("button"),x=data[i]||{};
+b.className="d"+(isDone(i)?" done":"")+(isTest(i)?" test":"")+(d<today?" past":"")+(+d===+today?" now":"")+(i===sel?" sel":"");
+b.innerHTML=`${d.getDate()}<small>${isTest(i)?"Test":[x.m&&"M",x.p&&"P",x.c&&"C"].filter(Boolean).join("")||(i===0||d.getDate()===1?fmt(d,{month:"short"}):"")}</small>`;
+b.setAttribute("aria-label",fmt(d,{day:"numeric",month:"long"}));
+b.onclick=()=>{sel=i;draw();show(true)};g.append(b)});
+$("title").textContent=`${isTest(sel)?"Test, ":""}Day ${sel+1}, ${fmt(days[sel],{weekday:"long",day:"numeric",month:"long"})}`;
+inputs.forEach(f=>f.value=data[sel]?.[f.dataset.k]||"");
+ticks.forEach(t=>t.checked=!!data[sel]?.[t.dataset.t+"t"]);
+$("mark").disabled=$("copy").disabled=sel===31;
+}
+const inputs=document.querySelectorAll("input[data-k]");
+inputs.forEach(f=>f.oninput=()=>{(data[sel]??={})[f.dataset.k]=f.value;save()});
+const ticks=document.querySelectorAll("input[data-t]");
+ticks.forEach(t=>t.onchange=()=>{(data[sel]??={})[t.dataset.t+"t"]=t.checked;save();draw()});
+$("mark").onclick=()=>{const x=data[sel]||{},y=data[sel+1]??={};
+S.forEach(k=>{if(x[k]&&!x[k+"t"]){y[k]=y[k]?y[k]+", "+x[k]:x[k];y[k+"t"]=false;x[k]=""}});save();draw()};
+let armed;
+$("clear").onclick=()=>{const b=$("clear");clearTimeout(armed);
+if(b.textContent==="Clear all"){b.textContent="Tap again to erase all";armed=setTimeout(()=>b.textContent="Clear all",3000);return}
+data={};save();b.textContent="Clear all";draw()};
+$("copy").onclick=()=>{const x=data[sel]||{},y=data[sel+1]??={};
+S.forEach(k=>{if(x[k]){y[k]=y[k]?y[k]+", "+x[k]:x[k];y[k+"t"]=false}});save();draw()};
+const open=(msg,t,r)=>{$("msg").textContent=msg;$("txt").value=t;$("res").hidden=!r;$("box").hidden=false};
+$("bk").onclick=()=>open("Copy this text and keep it somewhere safe. To restore, paste a saved copy here.",JSON.stringify(data),true);
+$("left").tabIndex=0;$("left").title="Jump to today";
+$("left").onclick=$("left").onkeydown=e=>{if(e.key&&e.key!=="Enter")return;const t=days.findIndex(d=>+d===+today);if(t>=0){sel=t;draw()}};
+$("shut").onclick=()=>$("box").hidden=true;
+$("res").onclick=()=>{try{const v=JSON.parse($("txt").value);if(!v||typeof v!=="object")throw 0;data=v;save();draw();$("box").hidden=true}catch(e){$("msg").textContent="That text is not a valid backup. Paste the whole copy and try again."}};
+const show=o=>{$("sheet").classList.toggle("open",o);$("shade").hidden=!o};
+$("done").onclick=$("shade").onclick=()=>show(false);
+const sheet=$("sheet");let sx,sy;
+sheet.addEventListener("touchstart",e=>{sx=e.target.matches("input")?null:e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+sheet.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){sel=Math.min(31,Math.max(0,sel+(dx<0?1:-1)));draw()}},{passive:true});
+const vv=window.visualViewport;
+if(vv){const fit=()=>{sheet.style.bottom=Math.max(0,innerHeight-vv.height-vv.offsetTop)+"px";sheet.style.maxHeight=vv.height*.95+"px"};vv.onresize=vv.onscroll=fit}
+sheet.addEventListener("focusin",e=>{if(e.target.matches("input[data-k]"))setTimeout(()=>e.target.scrollIntoView({block:"nearest"}),300)});
+draw();
+</script>
+</body>
+</html>
